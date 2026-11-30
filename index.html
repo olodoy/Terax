@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>TerAx — индивидуальный расчёт параметров терапии</title>
+  <meta name="description" content="TerAx — аппаратно-программный комплекс для индивидуального подбора параметров высокочастотной электротерапии." />
+  <link rel="icon" href="assets/logo-mark-t.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <nav class="nav nav-left" aria-label="Разделы">
+      <a href="#problem">Проблема</a>
+      <a href="#solution">Решение</a>
+    </nav>
+
+    <a class="brand-center" href="#top" aria-label="TerAx — наверх">
+      <img src="assets/logo-full.png" alt="TerAx" class="brand-logo" />
+    </a>
+
+    <nav class="nav nav-right" aria-label="Ещё">
+      <a href="#market">Рынок</a>
+      <a href="#contact" class="nav-cta">О проекте</a>
+    </nav>
+
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Меню">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <a href="#problem">Проблема</a>
+    <a href="#solution">Решение</a>
+    <a href="#market">Рынок</a>
+    <a href="#contact">О проекте</a>
+  </div>
+
+  <main class="world" id="story">
+    <div class="world-stage" aria-hidden="true">
+      <canvas id="stage3d"></canvas>
+      <div class="stage-veil"></div>
+
+      <div class="stage-loading" id="stage-loading">
+        <img src="assets/logo-full.png" alt="" />
+      </div>
+      <p class="stage-fallback" id="stage-fallback" hidden>3D недоступна в этом браузере — ниже остаётся текстовая история.</p>
+    </div>
+
+    <div class="world-copy">
+      <section class="scene hero-scene" data-beat="hello" aria-label="TerAx">
+        <p class="hero-line">Индивидуальный расчёт параметров терапии</p>
+        <p class="lede">Измеряем ткани. Строим модель. Подбираем режим до процедуры.</p>
+        <p class="scroll-hint">Листайте — история на модели</p>
+      </section>
+
+      <section class="scene" id="problem" data-beat="pain">
+        <p class="eyebrow">01 · Проблема</p>
+        <h2>Вернуться к движению — <span class="accent">потребность миллиардов</span></h2>
+        <p class="lede">Миллиарды людей живут с состояниями, при которых нужна реабилитация. Их число растёт — и каждому нужен режим, который подходит именно ему.</p>
+        <div class="stat-row">
+          <div class="stat">
+            <strong data-count="2.4" data-suffix=" млрд">0</strong>
+            <span>человек могут нуждаться в реабилитации</span>
+          </div>
+          <div class="stat">
+            <strong data-count="1.71" data-suffix=" млрд">0</strong>
+            <span>имеют заболевания опорно-двигательной системы</span>
+          </div>
+        </div>
+        <p class="footnote">Источники: ВОЗ, 2022–2024. Оценки пересекаются и не суммируются.</p>
+      </section>
+
+      <section class="scene" data-beat="compare">
+        <p class="eyebrow">02 · Почему стандарт не работает</p>
+        <h2>Один режим. <span class="accent">Разный ответ тканей.</span></h2>
+        <p class="lede">Толщина жировой прослойки, объём мышц и проводимость меняют распределение энергии. Две структуры — разные режимы воздействия.</p>
+        <p class="lede soft">Один и тот же режим на разных пациентах даёт разный результат.</p>
+      </section>
+
+      <section class="scene" id="solution" data-beat="measure">
+        <p class="eyebrow">03 · Измерение до процедуры</p>
+        <h2>Снимаем показатели пациента <span class="accent">до воздействия</span></h2>
+        <p class="lede">Многоэлектродный патч измеряет биоимпеданс участка. Эти данные становятся входом для цифровой модели тканей.</p>
+        <ul class="pillars">
+          <li>Биоимпеданс</li>
+          <li>Индивидуальные данные</li>
+          <li>Модель тканей</li>
+        </ul>
+      </section>
+
+      <section class="scene" data-beat="treat">
+        <p class="eyebrow">04 · Расчёт и воздействие</p>
+        <h2>От модели — <span class="accent">к параметрам процедуры</span></h2>
+        <p class="lede">Частота, мощность и время подбираются расчётом. Воздействие становится управляемым и персональным — после измерения, а не «на глаз».</p>
+        <ul class="pillars">
+          <li>Частота</li>
+          <li>Мощность</li>
+          <li>Время</li>
+        </ul>
+      </section>
+
+      <section class="scene scene-market" id="market" data-beat="market">
+        <p class="eyebrow">05 · Рынок</p>
+        <h2>Рынок растёт. <span class="accent">Электротерапия — крупный сегмент.</span></h2>
+        <p class="lede">Мировой рынок физиотерапевтического оборудования расширяется. Растут и расходы на здравоохранение в Беларуси, и сегмент систем реабилитации в России.</p>
+      <div class="market-charts" id="market-charts" aria-hidden="true">
+          <article class="chart-card chart-card-single">
+            <header>
+              <h3>Мировой рынок</h3>
+              <p>Оборудование для физиотерапии · млрд USD · индекс от 2025 = 100</p>
+            </header>
+
+            <div class="growth-legend">
+              <span class="leg leg-world">Мир · +6,85% в год · 2026–2031</span>
+            </div>
+
+            <div class="line-chart" role="img" aria-label="График роста мирового рынка физиотерапевтического оборудования">
+              <svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="areaWorld" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#dfff00" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#dfff00" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+
+                <g class="grid" stroke="#294252" stroke-opacity="0.55">
+                  <line x1="64" y1="40" x2="600" y2="40" />
+                  <line x1="64" y1="100" x2="600" y2="100" />
+                  <line x1="64" y1="160" x2="600" y2="160" />
+                  <line x1="64" y1="220" x2="600" y2="220" />
+                  <line x1="64" y1="260" x2="600" y2="260" />
+                </g>
+
+                <g class="axis-y" fill="#a6bdca" font-size="12" font-family="Montserrat, sans-serif">
+                  <text x="56" y="44" text-anchor="end">160</text>
+                  <text x="56" y="104" text-anchor="end">140</text>
+                  <text x="56" y="164" text-anchor="end">120</text>
+                  <text x="56" y="224" text-anchor="end">100</text>
+                </g>
+
+                <!-- x: 2025=100, 2026=320, 2031*=540 -->
+                <g class="axis-x" fill="#a6bdca" font-size="12" font-family="Montserrat, sans-serif">
+                  <text x="100" y="286" text-anchor="middle">2025</text>
+                  <text x="320" y="286" text-anchor="middle">2026</text>
+                  <text x="540" y="286" text-anchor="middle">2031*</text>
+                </g>
+
+                <!-- World index 100, 106.8, 148.7 → y 220, 199.6, 73.9 -->
+                <path class="area-world" d="M100,220 L320,199.6 L540,73.9 L540,260 L100,260 Z" fill="url(#areaWorld)" />
+                <polyline class="line line-world" pathLength="1" points="100,220 320,199.6 540,73.9" fill="none" stroke="#dfff00" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                <g class="dots dots-world" fill="#dfff00">
+                  <circle cx="100" cy="220" r="5" />
+                  <circle cx="320" cy="199.6" r="5" />
+                  <circle cx="540" cy="73.9" r="5.5" />
+                </g>
+                <g class="point-labels" fill="#dfff00" font-size="12" font-family="Outfit, Montserrat, sans-serif">
+                  <text x="100" y="208" text-anchor="middle">100 · 22,37</text>
+                  <text x="320" y="187" text-anchor="middle">107 · 23,89</text>
+                  <text x="540" y="60" text-anchor="middle">149 · 33,26</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="growth-foot">
+              <span>2025: 22,37 млрд USD</span>
+              <span>2026: 23,89</span>
+              <span>2031*: 33,26 · прогноз</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="scene" data-beat="who">
+        <p class="eyebrow">06 · Кому нужен подход</p>
+        <h2>Индивидуальный расчёт — <span class="accent">там, где стандарт не подходит</span></h2>
+        <div class="who-grid">
+          <article>
+            <span class="who-num">01</span>
+            <h3>Реабилитация</h3>
+            <p>Медицинские центры, санатории, спортивная медицина</p>
+          </article>
+          <article>
+            <span class="who-num">02</span>
+            <h3>Сложная коммуникация</h3>
+            <p>Пациенты, которым трудно описать ощущения</p>
+          </article>
+          <article>
+            <span class="who-num">03</span>
+            <h3>Ветеринария</h3>
+            <p>Направление после отдельной валидации</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="scene scene-close" id="contact" data-beat="bye">
+        <p class="eyebrow">TerAx</p>
+        <h2>Персональная терапия <span class="accent">начинается с расчёта</span></h2>
+        <p class="lede">Измерение → модель → параметры → управляемое воздействие. Сегодня — высокочастотная терапия. В перспективе — адаптация подхода к другим видам физиотерапии.</p>
+        <p class="contact-line">Команда проекта · БГУИР</p>
+        <p class="footnote">Проект аппаратно-программного комплекса. Возможности исследовательские и требуют клинической проверки.</p>
+      </section>
+    </div>
+
+    <div class="story-progress" aria-hidden="true">
+      <div class="story-progress-bar" id="story-bar"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="assets/logo-mark-t.png" alt="" width="36" height="28" />
+      <div>
+        <strong>TerAx</strong>
+        <span>Индивидуальный расчёт параметров терапии</span>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>© <span id="year"></span> TerAx</span>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="assets/hand-data.js"></script>
+  <script src="scene3d.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
