@@ -336,25 +336,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .growth-legend { gap: 8px 12px; font-size: 0.72rem; }
 }
 
-.stage-loading {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  background: var(--void);
-  transition: opacity 0.7s var(--ease);
-}
-
-.stage-loading img {
-  width: min(220px, 48vw);
-  height: auto;
-}
-
-.stage-loading.is-done {
-  opacity: 0;
-  pointer-events: none;
-}
-
 .stage-fallback {
   position: absolute;
   left: 24px;

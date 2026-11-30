@@ -1,9 +1,7 @@
 (() => {
   const canvas = document.getElementById("stage3d");
-  const loading = document.getElementById("stage-loading");
   const fallback = document.getElementById("stage-fallback");
   if (!canvas || !window.THREE || !window.HAND_DATA) {
-    loading?.classList.add("is-done");
     if (fallback) fallback.hidden = false;
     return;
   }
@@ -758,10 +756,8 @@
       makeEnvironment();
       ready = true;
       resize();
-      loading?.classList.add("is-done");
     } catch (err) {
       console.error("TerAx 3D:", err);
-      loading?.classList.add("is-done");
       if (fallback) fallback.hidden = false;
     }
   }
